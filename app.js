@@ -5,8 +5,10 @@
   var thanks = document.getElementById('thanks');
   var status = document.getElementById('status');
   var sticky = document.getElementById('sticky');
-  var countdown = document.getElementById('countdown');
-  var countdownText = document.getElementById('countdown-text');
+  var opener = document.getElementById('opener');
+  var numEl = document.getElementById('opener-num');
+  var unitEl = document.getElementById('opener-unit');
+  var countWrap = document.getElementById('opener-count');
   if (cfg.DELIVERY_EMAIL) form.action = 'https://formsubmit.co/' + cfg.DELIVERY_EMAIL;
   var cc = form.querySelector('input[name="_cc"]');
   if (cc && cfg.CC_EMAIL) cc.value = cfg.CC_EMAIL;
@@ -26,30 +28,31 @@
   function daysUntilEvent() {
     var t = detroitYMD(new Date());
     var today = Date.UTC(t.y, t.m - 1, t.d);
-    var event = Date.UTC(2026, 11, 12); // Dec 12, 2026
+    var event = Date.UTC(2026, 11, 12);
     return Math.round((event - today) / 86400000);
   }
 
   function updateCountdown() {
-    if (!countdown || !countdownText) return;
-    if (cfg.REGISTRATION_FULL) {
-      countdown.hidden = true;
-      document.body.classList.remove('has-countdown');
-      return;
-    }
+    if (!numEl || !unitEl || !opener) return;
     var days = daysUntilEvent();
+    opener.classList.remove('is-today', 'is-past');
     if (days < 0) {
-      countdown.hidden = true;
-      document.body.classList.remove('has-countdown');
+      opener.classList.add('is-past');
+      if (countWrap) countWrap.hidden = true;
       return;
     }
-    var line;
-    if (days === 0) line = 'Today · Free · Lunch provided';
-    else if (days === 1) line = 'Tomorrow! · Free · Lunch provided';
-    else line = 'Only ' + days + ' days left to sign up · Free · Lunch provided';
-    countdownText.textContent = line;
-    countdown.hidden = false;
-    document.body.classList.add('has-countdown');
+    if (countWrap) countWrap.hidden = false;
+    if (days === 0) {
+      opener.classList.add('is-today');
+      numEl.textContent = '';
+      unitEl.textContent = 'Today';
+    } else if (days === 1) {
+      numEl.textContent = '1';
+      unitEl.textContent = 'Day left';
+    } else {
+      numEl.textContent = String(days);
+      unitEl.textContent = 'Days left';
+    }
   }
 
   function mountInviteMedia() {
@@ -59,6 +62,7 @@
     var alt = 'Everyday Gospel — Saturday, December 12, 2026, 8 AM to 4 PM at Rivers of Living Water. Free, lunch provided. Speakers Ali McGee and Kevin Antone.';
     holder.innerHTML = '';
     if (cfg.INVITE_VIDEO) {
+      holder.classList.remove('is-poster');
       var v = document.createElement('video');
       v.id = 'invite-video';
       v.setAttribute('poster', poster);
@@ -70,14 +74,30 @@
       v.setAttribute('aria-label', 'Everyday Gospel invite video');
       holder.appendChild(v);
     } else {
+      holder.classList.add('is-poster');
       var img = document.createElement('img');
       img.id = 'invite-poster';
       img.src = poster;
       img.alt = alt;
       img.width = 1080;
       img.height = 1920;
+      img.draggable = false;
       holder.appendChild(img);
     }
+  }
+
+  function watchOpener() {
+    if (!opener || !sticky) return;
+    if (cfg.REGISTRATION_FULL) return;
+    if (!('IntersectionObserver' in window)) {
+      document.body.classList.add('show-sticky');
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      var onScreen = entries[0] && entries[0].isIntersecting;
+      document.body.classList.toggle('show-sticky', !onScreen);
+    }, { threshold: 0.15 });
+    io.observe(opener);
   }
 
   function setCtasFull() {
@@ -87,14 +107,13 @@
     document.querySelectorAll('a.btn[href="#signup"]').forEach(function (a) {
       a.textContent = 'Registration full';
     });
-    if (countdown) {
-      countdown.hidden = true;
-      document.body.classList.remove('has-countdown');
-    }
+    if (sticky) sticky.hidden = true;
+    document.body.classList.remove('show-sticky');
   }
 
   mountInviteMedia();
   updateCountdown();
+  watchOpener();
 
   if (cfg.REGISTRATION_FULL) {
     form.hidden = true;
@@ -120,8 +139,8 @@
           form.hidden = true;
           thanks.hidden = false;
           if (sticky) sticky.hidden = true;
-          if (countdown) { countdown.hidden = true; document.body.classList.remove('has-countdown'); }
           document.body.classList.add('is-full');
+          document.body.classList.remove('show-sticky');
           thanks.scrollIntoView({ behavior: 'smooth' });
         } else { throw new Error(res.j.message || 'error'); }
       })

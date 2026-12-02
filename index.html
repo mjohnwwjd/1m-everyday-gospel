@@ -17,15 +17,25 @@
 <script src="config.js"></script>
 </head>
 <body>
-<div id="countdown" class="countdown" hidden>
-  <div class="countdown-inner">
-    <p id="countdown-text"></p>
-    <a class="btn btn-countdown" href="#signup">Sign up</a>
+<header class="opener" id="opener">
+  <div class="opener-inner">
+    <div class="opener-copy">
+      <img class="opener-logo" src="assets/logo-white.png" alt="1M Project" width="2201" height="343">
+      <div class="opener-count" id="opener-count" aria-live="polite">
+        <span class="opener-num" id="opener-num">10</span>
+        <span class="opener-unit" id="opener-unit">DAYS LEFT</span>
+      </div>
+      <p class="opener-line">Everyday Gospel · Free · Lunch provided · Only 50 seats</p>
+    </div>
+    <figure class="opener-media" id="invite-media">
+      <img id="invite-poster" src="assets/invite-poster.jpg" width="1080" height="1920" alt="Everyday Gospel — Saturday, December 12, 2026, 8 AM to 4 PM at Rivers of Living Water. Free, lunch provided. Speakers Ali McGee and Kevin Antone.">
+    </figure>
+    <a class="btn btn-hero opener-cta" href="#signup">Sign Up Free</a>
   </div>
-</div>
-<header class="hero">
+</header>
+
+<section class="details-band" aria-label="Event details">
   <div class="wrap">
-    <img class="logo" src="assets/logo-white.png" alt="1M Project" width="2201" height="343">
     <p class="eyebrow">A 1M Project Training</p>
     <h1>Everyday <span>Gospel</span></h1>
     <p class="lead">Equipping everyday believers to confidently share the Gospel.</p>
@@ -41,12 +51,11 @@
       <p class="cta-note">Free · Lunch provided · Only 50 seats</p>
     </div>
   </div>
-</header>
+</section>
 
 <main>
   <section id="signup" class="signup-band">
-    <div class="wrap signup-layout">
-    <div class="signup">
+    <div class="wrap signup">
       <h2>Sign up free</h2>
       <p class="limit dark">Free · Lunch provided · Only 50 seats. Sign up today.</p>
 
@@ -82,10 +91,6 @@
       </div>
 
       <p class="alt">Prefer to reach out directly? Call Kevin Antone at <a href="tel:+12314029696">(231) 402-9696</a>, email <a href="mailto:kevin@1mproject.org">kevin@1mproject.org</a>, or use the <a href="https://1mproject.org/contact/">1M Project contact page</a>.</p>
-    </div>
-    <figure class="invite-media" id="invite-media">
-      <img id="invite-poster" src="assets/invite-poster.jpg" width="1080" height="1920" alt="Everyday Gospel — Saturday, December 12, 2026, 8 AM to 4 PM at Rivers of Living Water. Free, lunch provided. Speakers Ali McGee and Kevin Antone.">
-    </figure>
     </div>
   </section>
 
