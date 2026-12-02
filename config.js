@@ -8,5 +8,10 @@ window.EG_CONFIG = {
   // The first submission sends a one-time activation email to EACH address.
   DELIVERY_EMAIL: "info@1mproject.org",
   CC_EMAIL: "mjohnwwjd@gmail.com",
-  CONTACT_PAGE: "https://1mproject.org/contact/"
+  CONTACT_PAGE: "https://1mproject.org/contact/",
+  // Invite media: poster always shows. Set INVITE_VIDEO to a site-relative
+  // path (e.g. "assets/invite.mp4") once the signup-only VO cut is ready.
+  // Leave empty so the rejected draft video (which says "comment I'm in") is not used.
+  INVITE_VIDEO: "",
+  INVITE_POSTER: "assets/invite-poster.jpg"
 };

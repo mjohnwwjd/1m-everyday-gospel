@@ -67,7 +67,7 @@ footer a{color:var(--gold)}
 @media(max-width:759px){
   body{padding-bottom:92px}
   body.is-full{padding-bottom:0}
-  .hero{padding:18px 0 110px}
+  .hero{padding:14px 0 110px}
   .logo{width:148px;margin-bottom:12px}
   h1{font-size:clamp(2.35rem,10.5vw,4rem)}
   .lead{font-size:1.05rem;margin:0 0 10px}
@@ -89,4 +89,26 @@ footer a{color:var(--gold)}
   .gain{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
   .sticky-bar{display:none !important}
   body{padding-bottom:0}
+}
+
+.countdown{background:var(--terra);color:#fff;padding:10px 16px}
+.countdown[hidden]{display:none}
+.countdown-inner{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+#countdown-text{margin:0;font-weight:600;font-size:1rem;text-align:center;line-height:1.3}
+.btn-countdown{width:auto;background:#fff;color:var(--navy);padding:10px 20px;font-size:1rem;box-shadow:none;border-radius:8px;flex:0 0 auto}
+.btn-countdown:hover{background:var(--cream);color:var(--navy)}
+.signup-layout{display:flex;flex-direction:column;gap:28px}
+.invite-media{margin:0 auto;max-width:300px;width:100%}
+.invite-media img,.invite-media video{display:block;width:100%;height:auto;border-radius:16px;background:var(--cream);box-shadow:0 10px 30px rgba(13,31,45,.12)}
+@media(min-width:900px){
+  .signup-band .wrap{max-width:1040px}
+  .signup-layout{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+  .invite-media{max-width:320px;margin:0;position:sticky;top:20px}
+  #countdown-text{font-size:1.08rem}
+}
+@media(max-width:759px){
+  .countdown{padding:8px 12px}
+  .countdown-inner{flex-wrap:nowrap;justify-content:space-between;gap:10px}
+  #countdown-text{text-align:left;font-size:.88rem;flex:1}
+  .btn-countdown{padding:8px 14px;font-size:.95rem;white-space:nowrap}
 }

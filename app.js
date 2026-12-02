@@ -5,9 +5,80 @@
   var thanks = document.getElementById('thanks');
   var status = document.getElementById('status');
   var sticky = document.getElementById('sticky');
+  var countdown = document.getElementById('countdown');
+  var countdownText = document.getElementById('countdown-text');
   if (cfg.DELIVERY_EMAIL) form.action = 'https://formsubmit.co/' + cfg.DELIVERY_EMAIL;
   var cc = form.querySelector('input[name="_cc"]');
   if (cc && cfg.CC_EMAIL) cc.value = cfg.CC_EMAIL;
+
+  function detroitYMD(date) {
+    var parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Detroit',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(date);
+    var map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    return { y: +map.year, m: +map.month, d: +map.day };
+  }
+
+  function daysUntilEvent() {
+    var t = detroitYMD(new Date());
+    var today = Date.UTC(t.y, t.m - 1, t.d);
+    var event = Date.UTC(2026, 11, 12); // Dec 12, 2026
+    return Math.round((event - today) / 86400000);
+  }
+
+  function updateCountdown() {
+    if (!countdown || !countdownText) return;
+    if (cfg.REGISTRATION_FULL) {
+      countdown.hidden = true;
+      document.body.classList.remove('has-countdown');
+      return;
+    }
+    var days = daysUntilEvent();
+    if (days < 0) {
+      countdown.hidden = true;
+      document.body.classList.remove('has-countdown');
+      return;
+    }
+    var line;
+    if (days === 0) line = 'Today · Free · Lunch provided';
+    else if (days === 1) line = 'Tomorrow! · Free · Lunch provided';
+    else line = 'Only ' + days + ' days left to sign up · Free · Lunch provided';
+    countdownText.textContent = line;
+    countdown.hidden = false;
+    document.body.classList.add('has-countdown');
+  }
+
+  function mountInviteMedia() {
+    var holder = document.getElementById('invite-media');
+    if (!holder) return;
+    var poster = cfg.INVITE_POSTER || 'assets/invite-poster.jpg';
+    var alt = 'Everyday Gospel — Saturday, December 12, 2026, 8 AM to 4 PM at Rivers of Living Water. Free, lunch provided. Speakers Ali McGee and Kevin Antone.';
+    holder.innerHTML = '';
+    if (cfg.INVITE_VIDEO) {
+      var v = document.createElement('video');
+      v.id = 'invite-video';
+      v.setAttribute('poster', poster);
+      v.setAttribute('src', cfg.INVITE_VIDEO);
+      v.setAttribute('controls', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('preload', 'metadata');
+      v.setAttribute('controlslist', 'nodownload');
+      v.setAttribute('aria-label', 'Everyday Gospel invite video');
+      holder.appendChild(v);
+    } else {
+      var img = document.createElement('img');
+      img.id = 'invite-poster';
+      img.src = poster;
+      img.alt = alt;
+      img.width = 1080;
+      img.height = 1920;
+      holder.appendChild(img);
+    }
+  }
 
   function setCtasFull() {
     document.querySelectorAll('.limit, .cta-note, .sticky-note').forEach(function (el) {
@@ -16,7 +87,14 @@
     document.querySelectorAll('a.btn[href="#signup"]').forEach(function (a) {
       a.textContent = 'Registration full';
     });
+    if (countdown) {
+      countdown.hidden = true;
+      document.body.classList.remove('has-countdown');
+    }
   }
+
+  mountInviteMedia();
+  updateCountdown();
 
   if (cfg.REGISTRATION_FULL) {
     form.hidden = true;
@@ -42,6 +120,7 @@
           form.hidden = true;
           thanks.hidden = false;
           if (sticky) sticky.hidden = true;
+          if (countdown) { countdown.hidden = true; document.body.classList.remove('has-countdown'); }
           document.body.classList.add('is-full');
           thanks.scrollIntoView({ behavior: 'smooth' });
         } else { throw new Error(res.j.message || 'error'); }
