@@ -11,9 +11,7 @@ window.EG_CONFIG = {
   FORM_ID: "c4a63cc8ee8c0aaf5fa68ed0956eef57",
   CC_EMAIL: "info@1mproject.org",
   CONTACT_PAGE: "https://1mproject.org/contact/",
-  // Invite media: poster always shows. Set INVITE_VIDEO to a site-relative
-  // path (e.g. "assets/invite.mp4") once the signup-only VO cut is ready.
-  // Leave empty so the rejected draft video (which says "comment I'm in") is not used.
-  INVITE_VIDEO: "",
-  INVITE_POSTER: "assets/invite-poster.jpg"
+  // Approved v2 promo (16:9). Do not autoplay with sound.
+  INVITE_VIDEO: "assets/everyday-gospel-promo.mp4",
+  INVITE_POSTER: "assets/everyday-gospel-promo-poster.jpg"
 };

@@ -59,29 +59,36 @@
   function mountInviteMedia() {
     var holder = document.getElementById('invite-media');
     if (!holder) return;
-    var poster = cfg.INVITE_POSTER || 'assets/invite-poster.jpg';
-    var alt = 'Everyday Gospel — Saturday, December 12, 2026, 8 AM to 4 PM at Rivers of Living Water. Free, lunch provided. Speakers Ali McGee and Kevin Antone.';
+    var poster = cfg.INVITE_POSTER || 'assets/everyday-gospel-promo-poster.jpg';
+    var alt = 'Everyday Gospel promo — Saturday, December 12, 2026, at Rivers of Living Water. Free, lunch provided.';
     holder.innerHTML = '';
     if (cfg.INVITE_VIDEO) {
       holder.classList.remove('is-poster');
+      holder.classList.add('is-video');
       var v = document.createElement('video');
       v.id = 'invite-video';
       v.setAttribute('poster', poster);
       v.setAttribute('src', cfg.INVITE_VIDEO);
+      v.setAttribute('width', '1920');
+      v.setAttribute('height', '1080');
       v.setAttribute('controls', '');
       v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
       v.setAttribute('preload', 'metadata');
       v.setAttribute('controlslist', 'nodownload');
-      v.setAttribute('aria-label', 'Everyday Gospel invite video');
+      v.setAttribute('aria-label', 'Everyday Gospel promo video');
+      v.playsInline = true;
+      v.autoplay = false;
       holder.appendChild(v);
     } else {
       holder.classList.add('is-poster');
+      holder.classList.remove('is-video');
       var img = document.createElement('img');
       img.id = 'invite-poster';
       img.src = poster;
       img.alt = alt;
-      img.width = 1080;
-      img.height = 1920;
+      img.width = 1920;
+      img.height = 1080;
       img.draggable = false;
       holder.appendChild(img);
     }
