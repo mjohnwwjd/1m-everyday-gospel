@@ -124,29 +124,64 @@
     return;
   }
 
+  function showThanks() {
+    form.hidden = true;
+    thanks.hidden = false;
+    if (sticky) sticky.hidden = true;
+    document.body.classList.add('is-full');
+    document.body.classList.remove('show-sticky');
+    thanks.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function isActivatedSuccess(payload, raw) {
+    var success = payload && payload.success;
+    return success === true || String(success) === 'true';
+  }
+
+  function isActivationNeeded(payload, raw) {
+    var msg = ((payload && payload.message) || raw || '').toString();
+    return /activat/i.test(msg);
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var btn = form.querySelector('button');
     btn.disabled = true;
     status.textContent = 'Sending…';
-    fetch('https://formsubmit.co/ajax/' + cfg.DELIVERY_EMAIL, {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+    var endpoint = 'https://formsubmit.co/ajax/' + cfg.DELIVERY_EMAIL;
+    fetch(endpoint, {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (res) {
-        if (res.ok && String(res.j.success) === 'true') {
-          form.hidden = true;
-          thanks.hidden = false;
-          if (sticky) sticky.hidden = true;
-          document.body.classList.add('is-full');
-          document.body.classList.remove('show-sticky');
-          thanks.scrollIntoView({ behavior: 'smooth' });
-        } else { throw new Error(res.j.message || 'error'); }
-      })
-      .catch(function () {
-        btn.disabled = false;
-        status.innerHTML = 'Sorry, that didn’t go through. Please try again, call Kevin at <a href="tel:+12314029696">(231) 402-9696</a>, or use the <a href="https://1mproject.org/contact/">contact page</a>.';
+      body: new FormData(form),
+      signal: ctrl.signal
+    }).then(function (r) {
+      return r.text().then(function (raw) {
+        var payload = null;
+        try { payload = raw ? JSON.parse(raw) : null; } catch (err) { payload = null; }
+        console.log('FormSubmit response', r.status, raw);
+        return { ok: r.ok, status: r.status, raw: raw, payload: payload };
       });
+    }).then(function (res) {
+      if (isActivatedSuccess(res.payload, res.raw)) {
+        showThanks();
+        return;
+      }
+      if (isActivationNeeded(res.payload, res.raw)) {
+        btn.disabled = false;
+        status.innerHTML = 'Thanks — your sign-up reached us, but this form still needs a one-time email activation. Please try again in a few minutes, or call Kevin at <a href="tel:+12314029696">(231) 402-9696</a>.';
+        return;
+      }
+      throw new Error((res.payload && res.payload.message) || res.raw || 'error');
+    }).catch(function (err) {
+      console.log('FormSubmit error', err && err.name, err && err.message);
+      btn.disabled = false;
+      if (err && err.name === 'AbortError') {
+        status.innerHTML = 'That is taking too long. Please try again, call Kevin at <a href="tel:+12314029696">(231) 402-9696</a>, or use the <a href="https://1mproject.org/contact/">contact page</a>.';
+        return;
+      }
+      status.innerHTML = 'Sorry, that didn’t go through. Please try again, call Kevin at <a href="tel:+12314029696">(231) 402-9696</a>, or use the <a href="https://1mproject.org/contact/">contact page</a>.';
+    }).then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
   });
 })();
