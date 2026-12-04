@@ -9,7 +9,8 @@
   var numEl = document.getElementById('opener-num');
   var unitEl = document.getElementById('opener-unit');
   var countWrap = document.getElementById('opener-count');
-  if (cfg.DELIVERY_EMAIL) form.action = 'https://formsubmit.co/' + cfg.DELIVERY_EMAIL;
+  var endpointId = cfg.FORM_ID || cfg.DELIVERY_EMAIL;
+  if (endpointId) form.action = 'https://formsubmit.co/' + endpointId;
   var cc = form.querySelector('input[name="_cc"]');
   if (cc && cfg.CC_EMAIL) cc.value = cfg.CC_EMAIL;
 
@@ -150,7 +151,7 @@
     status.textContent = 'Sending…';
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 15000);
-    var endpoint = 'https://formsubmit.co/ajax/' + cfg.DELIVERY_EMAIL;
+    var endpoint = 'https://formsubmit.co/ajax/' + endpointId;
     fetch(endpoint, {
       method: 'POST',
       headers: { 'Accept': 'application/json' },
