@@ -121,3 +121,5 @@ footer a{color:var(--gold)}
   .opener-media img,.opener-media video{width:100%;max-width:100%;max-height:min(56svh,560px);height:auto}
   .opener-cta{grid-column:1;grid-row:2;width:auto;justify-self:start;margin-top:0}
 }
+
+[hidden]{display:none !important}
