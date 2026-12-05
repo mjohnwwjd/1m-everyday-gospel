@@ -125,6 +125,7 @@
 
   if (cfg.REGISTRATION_FULL) {
     form.hidden = true;
+    full.innerHTML = '<h3>Registration is full</h3><p>Thank you for your interest! All 50 seats are taken. To ask about a waiting list, call Kevin Antone at <a href="tel:+12314029696">(231) 402-9696</a>, email <a href="mailto:kevin@1mproject.org">kevin@1mproject.org</a>, or reach us through the <a href="https://1mproject.org/contact/">1M Project contact page</a>.</p>';
     full.hidden = false;
     if (sticky) sticky.hidden = true;
     document.body.classList.add('is-full');
